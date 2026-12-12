@@ -1,0 +1,119 @@
+.slider {
+  --slide-w: min(80vw, 1260px);
+  --slide-gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(80px, 9vw, 140px);
+  outline: none;
+}
+
+/* ——— Top bar ——— */
+.bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 2.2vw, 34px); }
+.tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--dim);
+  transition: color 0.6s var(--ease);
+}
+.tab .mono { font-size: 10px; transition: color 0.6s var(--ease); }
+.tabLabel { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.tab:hover { color: var(--fg); }
+.tabActive { color: var(--fg); }
+.tabActive .mono { color: var(--red); }
+
+.currentChapter { display: none; }
+.currentChapter span { color: var(--red); margin-right: 6px; }
+
+.arrows { display: flex; gap: 8px; flex-shrink: 0; }
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease), opacity 0.5s;
+}
+.arrow svg { width: 20px; height: 20px; fill: none; stroke: var(--fg); stroke-width: 1.25; transition: transform 0.7s var(--ease); }
+.arrow:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
+.arrow:hover:not(:disabled):first-child svg { transform: translateX(-3px); }
+.arrow:hover:not(:disabled):last-child svg { transform: translateX(3px); }
+.arrow:disabled { opacity: 0.25; cursor: default; }
+
+/* ——— Viewport / track ——— */
+.viewport {
+  overflow: hidden;
+  /* align the first slide with the container's content edge */
+  padding-inline-start: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.viewport:focus-visible { outline: 1px solid var(--red); outline-offset: -1px; }
+.dragging .viewport { cursor: grabbing; }
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--slide-gap);
+  will-change: transform;
+  transition: transform 1.25s var(--ease);
+}
+.track > * { flex: 0 0 var(--slide-w); }
+.reduced .track { transition-duration: 0.01ms; }
+
+/* ——— Bottom bar ——— */
+.foot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 40px);
+  padding-top: clamp(24px, 2.6vw, 36px);
+}
+.counter { color: var(--muted); min-width: 64px; }
+.counterNow { color: var(--fg); }
+.progress { display: flex; gap: 6px; }
+.seg {
+  flex: 1;
+  height: 17px;
+  position: relative;
+}
+.seg::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 8px;
+  height: 1px;
+  background: var(--line);
+  transition: background-color 0.9s var(--ease), height 0.6s var(--ease), top 0.6s var(--ease);
+}
+.segOn::before { background: var(--red); height: 2px; top: 7.5px; }
+.hint { color: var(--muted); }
+.hintTouch { display: none; }
+
+@media (max-width: 1100px) {
+  .slider { --slide-w: 86vw; }
+  .tabs { display: none; }
+  .currentChapter { display: block; }
+}
+
+@media (max-width: 760px) {
+  .slider { --slide-w: calc(100vw - var(--gutter) * 2 - 24px); --slide-gap: 14px; }
+  .arrow { width: 44px; height: 44px; }
+  .foot { grid-template-columns: auto 1fr; }
+  .hint { display: none; }
+}
+
+@media (hover: none) {
+  .hintDesktop { display: none; }
+  .hintTouch { display: inline; }
+  .viewport { cursor: auto; }
+}

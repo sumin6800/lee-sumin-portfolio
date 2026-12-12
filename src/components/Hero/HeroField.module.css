@@ -1,0 +1,76 @@
+.field {
+  --x: 70%;
+  --y: 30%;
+  --grid: 28px;
+  --r: clamp(120px, 13vw, 200px);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 2.4s var(--ease) 0.9s;
+}
+.ready { opacity: 1; }
+
+.dots,
+.lens {
+  position: absolute;
+  inset: 0;
+  background-size: var(--grid) var(--grid);
+  background-position: calc(var(--grid) / 2) calc(var(--grid) / 2);
+}
+.dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.11) 1px, transparent 1.5px);
+  /* fade the grid toward the bottom so the type stays clean */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+.lens {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.1px, transparent 1.6px);
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+}
+
+.lineX,
+.lineY { position: absolute; background: rgba(255, 255, 255, 0.07); }
+.lineX { left: 0; right: 0; height: 1px; top: 0; transform: translate3d(0, var(--y), 0); }
+.lineY { top: 0; bottom: 0; width: 1px; left: 0; transform: translate3d(var(--x), 0, 0); }
+
+.finder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: 92px;
+  transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 50%), 0);
+}
+.c { position: absolute; width: 14px; height: 14px; border: 0 solid var(--red); }
+.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--red);
+  transform: translate(-50%, -50%);
+}
+.readout {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 100%;
+  white-space: pre;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .field { --grid: 22px; }
+  .finder { width: 68px; height: 68px; }
+  .lineX, .lineY { display: none; }
+  .readout { display: none; }
+}

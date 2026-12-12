@@ -1,0 +1,67 @@
+.frame {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: scale(1.001);
+  transition: transform 1.6s var(--ease);
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  user-select: none;
+  container-type: inline-size;
+}
+
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--muted);
+  border-style: solid;
+  border-width: 0;
+}
+.tl { top: 14px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
+.tr { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
+.bl { bottom: 14px; left: 14px; border-bottom-width: 1px; border-left-width: 1px; }
+.br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
+
+.phLabel { color: var(--muted); }
+.phLabel::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: var(--red);
+  vertical-align: 1px;
+}
+.phFile { color: var(--dim); text-transform: none; letter-spacing: 0.04em; }
+.phFile em { font-style: normal; }
+@container (max-width: 180px) { .phFile { display: none; } }
+
+.caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: var(--fg);
+  z-index: 1;
+}
+.placeholder ~ .caption { left: 34px; bottom: 10px; color: var(--muted); }

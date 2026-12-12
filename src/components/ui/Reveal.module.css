@@ -1,0 +1,27 @@
+.fade {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 1.2s var(--ease) var(--delay),
+    transform 1.2s var(--ease) var(--delay);
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders / tight leading */
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.maskInner {
+  display: block;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 1.3s var(--ease) var(--delay);
+}
+
+.shown { opacity: 1; transform: none; }
+.shown .maskInner { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade, .maskInner { opacity: 1; transform: none; }
+}
