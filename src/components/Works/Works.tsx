@@ -1,4 +1,5 @@
 import { halto } from '../../content/halto'
+import { resolveMedia } from '../../content/media'
 import { Reveal } from '../ui/Reveal'
 import { SectionHead } from '../ui/SectionHead'
 import { HaltoSlider } from './HaltoSlider'
@@ -39,40 +40,46 @@ export function Works() {
           </Reveal>
         </div>
 
-        <div className={styles.block}>
-          <Reveal className={styles.blockLabel}>
+        {/* ——— Problem ——— */}
+        <Reveal className={styles.problem}>
+          <img src={resolveMedia(halto.problem.image.file)} alt={halto.problem.image.alt} loading="lazy" className={styles.problemImg} />
+          <div className={styles.problemOverlay}>
             <span className="mono">(Problem)</span>
-          </Reveal>
-          <div className={styles.blockBody}>
-            <Reveal as="p" className={styles.problemText} delay={80}>
-              {halto.problem.text}
-            </Reveal>
-            <ul className={styles.points}>
-              {halto.problem.points.map((p, i) => (
-                <Reveal as="li" key={p.title} delay={140 + i * 80}>
-                  <span className="mono">Pain Point {String(i + 1).padStart(2, '0')}</span>
-                  <strong>{p.title}</strong>
-                  <p>{p.text}</p>
-                </Reveal>
-              ))}
-            </ul>
+            <h3>{halto.problem.title}</h3>
+            <p>{halto.problem.text}</p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className={styles.block}>
-          <Reveal className={styles.blockLabel}>
-            <span className="mono">(Key Features)</span>
-          </Reveal>
-          <ol className={styles.features}>
-            {halto.features.map((f, i) => (
-              <Reveal as="li" key={f.title} delay={80 + i * 80}>
-                <span className={`mono ${styles.featureNo}`}>{String(i + 1).padStart(2, '0')}</span>
-                <strong>{f.title}</strong>
-                <p>{f.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+        <ul className={styles.points}>
+          {halto.problem.points.map((p, i) => (
+            <Reveal as="li" key={p.title} delay={i * 100} className={styles.point}>
+              <img src={resolveMedia(p.image.file)} alt={p.image.alt} loading="lazy" />
+              <div className={styles.pointBody}>
+                <span className="mono">Pain Point {String(i + 1).padStart(2, '0')}</span>
+                <strong>{p.title}</strong>
+                <p>{p.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+
+        {/* ——— Key features ——— */}
+        <div className={styles.featHead}>
+          <span className="mono">(Key Features)</span>
+          <span className={`mono ${styles.featCount}`}>04</span>
         </div>
+        <ol className={styles.features}>
+          {halto.features.map((f, i) => (
+            <Reveal as="li" key={f.title} delay={i * 90} className={styles.feature}>
+              <div className={styles.featImg}>
+                <img src={resolveMedia(f.image.file)} alt={f.image.alt} loading="lazy" />
+                <span className={`mono ${styles.featureNo}`}>{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <strong>{f.title}</strong>
+              <p>{f.text}</p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
 
       <HaltoSlider slides={halto.slides} />
