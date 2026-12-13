@@ -22,13 +22,47 @@
 .slogan { color: var(--fg); font-size: clamp(18px, 1.5vw, 22px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .behance {
   align-self: flex-start;
-  margin-top: 14px;
-  padding-bottom: 4px;
-  color: var(--fg);
-  border-bottom: 1px solid var(--red);
-  transition: color .3s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 13px 18px 13px 20px;
+  background: var(--red);
+  color: #fff;
+  transition: background .4s var(--ease), color .4s var(--ease);
 }
-.behance:hover { color: var(--red); }
+.behance .mono { color: inherit; font-size: 12px; letter-spacing: .08em; }
+.behanceArrow { font-size: 16px; line-height: 1; transition: transform .4s var(--ease); }
+.behance:hover { background: #fff; color: #0a0a0a; }
+.behance:hover .behanceArrow { transform: translate(3px, -3px); }
+.behance:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ——— Behance CTA after the slider ——— */
+.cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-top: clamp(64px, 7vw, 112px);
+  padding: clamp(28px, 3vw, 44px) 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+}
+.ctaLabel { color: var(--red); }
+.ctaText {
+  display: block;
+  font-size: clamp(28px, 4.4vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  transition: color .4s var(--ease);
+}
+.ctaArrow { display: inline-block; margin-left: .15em; color: var(--red); transition: transform .5s var(--ease); }
+.cta:hover .ctaText { color: var(--red); }
+.cta:hover .ctaArrow { transform: translate(8px, -8px); }
+.cta:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 .summary { grid-column: 4 / span 5; }
 .summary p {
   max-width: 34ch;

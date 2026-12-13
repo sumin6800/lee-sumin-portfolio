@@ -21,8 +21,9 @@ export function Works() {
           <Reveal className={styles.side}>
             <span className="mono">{halto.tagline}</span>
             <span className={styles.slogan}>{halto.slogan}</span>
-            <a href={halto.behance} target="_blank" rel="noopener noreferrer" className={`mono ${styles.behance}`}>
-              View on Behance <span aria-hidden="true">↗</span>
+            <a href={halto.behance} target="_blank" rel="noopener noreferrer" className={styles.behance}>
+              <span className="mono">View on Behance</span>
+              <span aria-hidden="true" className={styles.behanceArrow}>↗</span>
             </a>
           </Reveal>
           <Reveal className={styles.summary} delay={100}>
@@ -75,6 +76,17 @@ export function Works() {
       </div>
 
       <HaltoSlider slides={halto.slides} />
+
+      <div className="container">
+        <Reveal>
+          <a href={halto.behance} target="_blank" rel="noopener noreferrer" className={styles.cta}>
+            <span className={`mono ${styles.ctaLabel}`}>Full project on Behance</span>
+            <span className={styles.ctaText}>
+              See the full HALTO case study <span aria-hidden="true" className={styles.ctaArrow}>↗</span>
+            </span>
+          </a>
+        </Reveal>
+      </div>
     </section>
   )
 }
