@@ -111,3 +111,6 @@ a.link:hover { color: var(--red); padding-left: 8px; }
   .footMid { grid-column: 1 / -1; grid-row: 2; }
   .top { grid-column: 2; grid-row: 1; }
 }
+
+.headlineKo { margin-top: 18px; font-size: clamp(18px, 1.8vw, 28px); font-weight: 500; letter-spacing: -0.02em; }
+.messageKo { margin-top: 12px; font-size: 15px; line-height: 1.7; }

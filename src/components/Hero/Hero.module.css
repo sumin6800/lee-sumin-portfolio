@@ -176,7 +176,7 @@
   .role { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; margin-top: 0.9em; font-size: clamp(20px, 6vw, 30px); }
   .rule { grid-column: 1; grid-row: 3; margin-top: 0.5em; }
 
-  .foot { grid-template-columns: 1fr auto; row-gap: 32px; }
+  .foot { grid-template-columns: minmax(0, 1fr) auto; row-gap: 32px; }
   .philo { grid-column: 1 / -1; }
   .philo p { font-size: 18px; }
   .featuredWrap { grid-column: 1; grid-row: 2; }
@@ -186,3 +186,7 @@
   .scroll { grid-column: 2; grid-row: 2; }
   .scrollLine { height: 40px; }
 }
+
+.philoKo { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+.fKo { font-size: 12px; margin-top: 2px; }
+.roleKo { font-size: clamp(12px, 0.95vw, 15px); font-weight: 500; letter-spacing: 0.02em; margin-top: 6px; color: var(--muted); }

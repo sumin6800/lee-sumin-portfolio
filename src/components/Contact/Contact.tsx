@@ -22,7 +22,7 @@ export function Contact() {
   return (
     <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
       <div className="container">
-        <SectionHead index="03" title="Contact" aside="(Get in touch)" />
+        <SectionHead index="03" title="Contact" ko="연락처" aside="(Get in touch)" />
 
         <h2 id="contact-heading" className={styles.headline}>
           <Reveal variant="mask" as="span">Let’s</Reveal>
@@ -30,6 +30,7 @@ export function Contact() {
             talk<span className={styles.dot}>.</span>
           </Reveal>
         </h2>
+        <Reveal className={`ko ${styles.headlineKo}`} delay={200}>함께 이야기 나눠요.</Reveal>
 
         <div className={styles.row}>
           <Reveal className={`mono ${styles.side}`}>Email</Reveal>
@@ -39,7 +40,7 @@ export function Contact() {
               <span className={styles.mailArrow} aria-hidden="true">↗</span>
             </a>
             <button type="button" className={`mono ${styles.copy}`} onClick={copy} aria-live="polite">
-              {copied ? 'Copied ✓' : 'Copy address'}
+              {copied ? 'Copied ✓ 복사됨' : 'Copy address · 주소 복사'}
             </button>
           </Reveal>
         </div>
@@ -48,6 +49,7 @@ export function Contact() {
           <Reveal className={`mono ${styles.side}`}>Message</Reveal>
           <Reveal className={styles.message} delay={100}>
             <p>{contact.message}</p>
+            <p className={`ko ${styles.messageKo}`}>{contact.messageKo}</p>
           </Reveal>
           {links.length > 0 && (
             <Reveal as="ul" className={styles.links} delay={200}>

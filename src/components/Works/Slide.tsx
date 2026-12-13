@@ -37,9 +37,11 @@ export function Slide({ slide, position, total, active, onSelect }: Props) {
       </span>
       <h3 className={`${styles.title} ${styles.item}`} style={n(1)}>
         {slide.title}
+        {slide.titleKo && <span className={`ko ${styles.titleKo}`}>{slide.titleKo}</span>}
       </h3>
       <p className={`${styles.body} ${styles.item}`} style={n(2)}>
         {slide.text}
+        {slide.textKo && <span className={`ko ${styles.bodyKo}`}>{slide.textKo}</span>}
       </p>
     </div>
   )
@@ -61,6 +63,7 @@ export function Slide({ slide, position, total, active, onSelect }: Props) {
           </div>
           <p className={`mono ${styles.statLabel}`}>
             <b>7 / 10</b> {slide.stat.label}
+            {slide.stat.labelKo && <span className="ko" style={{ display: 'inline' }}> · {slide.stat.labelKo}</span>}
           </p>
         </div>
       </>
@@ -80,7 +83,9 @@ export function Slide({ slide, position, total, active, onSelect }: Props) {
                   <span>{pad(i + 1)}</span>
                   {m.title}
                 </h4>
+                {m.titleKo && <span className={`ko ${styles.stepTitleKo}`}>{m.titleKo}</span>}
                 <p>{m.text}</p>
+                {m.textKo && <p className={`ko ${styles.stepKo}`}>{m.textKo}</p>}
               </div>
             </li>
           ))}

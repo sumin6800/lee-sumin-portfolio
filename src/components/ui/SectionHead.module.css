@@ -13,3 +13,5 @@
   .head { grid-template-columns: auto 1fr auto; column-gap: 16px; }
   .index, .title, .aside { grid-column: auto; }
 }
+
+.ko { margin-left: 10px; font-family: var(--ko); font-size: 12px; letter-spacing: 0; color: var(--muted); text-transform: none; }

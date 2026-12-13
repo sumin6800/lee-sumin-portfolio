@@ -9,7 +9,8 @@
   --dim: rgba(255, 255, 255, 0.34);
 
   /* Type */
-  --sans: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Inter Tight Variable', 'Inter Tight', 'Pretendard Variable', Pretendard, 'Helvetica Neue', Arial, sans-serif;
+  --ko: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Layout */
@@ -113,4 +114,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
+}
+
+/* Korean companion line (shown under the English text) */
+.ko {
+  display: block;
+  font-family: var(--ko);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  color: var(--muted);
 }

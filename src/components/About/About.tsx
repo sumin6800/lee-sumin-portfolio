@@ -34,27 +34,29 @@ function SkillBar({ level, index }: { level: number; index: number }) {
 
 export function About() {
   const facts = [
-    { label: 'Major', value: `${profile.major}, ${profile.school}` },
-    { label: 'Interest', value: profile.interest },
-    { label: 'Role', value: profile.role },
+    { label: 'Major', value: `${profile.major}, ${profile.school}`, ko: profile.majorKo },
+    { label: 'Interest', value: profile.interest, ko: profile.interestKo },
+    { label: 'Role', value: profile.role, ko: profile.roleKo },
   ]
 
   return (
     <section id="about" className={styles.about} aria-labelledby="about-heading">
       <div className="container">
-        <SectionHead index="01" title="About" aside="(Profile)" />
+        <SectionHead index="01" title="About" ko="소개" aside="(Profile)" />
 
         <div className={`${styles.row} ${styles.statementRow}`}>
           <Reveal className={`mono ${styles.side}`}>Design Philosophy</Reveal>
           <h2 id="about-heading" className={styles.statement}>
             <SplitWords text={`“${profile.philosophy}”`} accent={profile.philosophyAccent} />
           </h2>
+          <Reveal className={`ko ${styles.statementKo}`} delay={200}>{profile.philosophyKo}</Reveal>
         </div>
 
         <div className={styles.row}>
           <Reveal className={`mono ${styles.side}`}>Introduction</Reveal>
           <Reveal className={styles.intro} delay={100}>
             <p>{profile.intro}</p>
+            <p className={`ko ${styles.introKo}`}>{profile.introKo}</p>
           </Reveal>
           <Reveal className={styles.profile} delay={200}>
             <div className={styles.nameBlock}>
@@ -68,7 +70,10 @@ export function About() {
               {facts.map((f) => (
                 <div key={f.label} className={styles.fact}>
                   <dt className="mono">{f.label}</dt>
-                  <dd>{f.value}</dd>
+                  <dd>
+                    {f.value}
+                    <span className={`ko ${styles.factKo}`}>{f.ko}</span>
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -80,8 +85,9 @@ export function About() {
             <span className={`mono ${styles.skillsIndex}`}>Software</span>
             <h3 className={styles.skillsTitle}>
               Software Skills<span className={styles.titleDot}>.</span>
+              <span className={`ko ${styles.skillsKo}`}>소프트웨어 숙련도</span>
             </h3>
-            <span className={`mono ${styles.skillsAside}`}>Self-assessed proficiency</span>
+            <span className={`mono ${styles.skillsAside}`}>Self-assessed proficiency · 자체 평가</span>
           </Reveal>
 
           <ul className={styles.skills}>
@@ -90,12 +96,14 @@ export function About() {
                 <span className={`mono ${styles.skillIndex}`}>{String(i + 1).padStart(2, '0')}</span>
                 <span className={styles.skillName}>
                   {s.name}
-                  <span className={`mono ${styles.skillArea}`}>{s.area}</span>
+                  <span className={`mono ${styles.skillArea}`}>
+                    {s.area} <span className="ko" style={{ display: 'inline' }}>· {s.areaKo}</span>
+                  </span>
                 </span>
                 <SkillBar level={s.level} index={i} />
                 <span className={styles.skillValue}>
                   <b>{s.level}</b>
-                  <span className="mono">% · {s.label}</span>
+                  <span className="mono">% · {s.label} <span className="ko" style={{ display: 'inline' }}>{s.labelKo}</span></span>
                 </span>
               </Reveal>
             ))}

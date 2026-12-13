@@ -44,6 +44,9 @@ export function Hero({ ready }: { ready: boolean }) {
             <Reveal active={ready} variant="mask" as="span" delay={520}>
               DESIGNER
             </Reveal>
+            <Reveal active={ready} variant="mask" as="span" delay={620} className={`ko ${styles.roleKo}`}>
+              {profile.roleKo}
+            </Reveal>
           </span>
 
           <span className={styles.rule} aria-hidden="true" />
@@ -57,6 +60,7 @@ export function Hero({ ready }: { ready: boolean }) {
               <em>{profile.philosophyAccent}</em>
               {after}
             </p>
+            <span className={`ko ${styles.philoKo}`}>{profile.philosophyKo}</span>
           </Reveal>
 
           <Reveal active={ready} delay={1240} className={styles.featuredWrap}>
@@ -68,6 +72,7 @@ export function Hero({ ready }: { ready: boolean }) {
                 <span className={`mono ${styles.label}`}>Featured Project — 01</span>
                 <span className={styles.fName}>{halto.name}</span>
                 <span className={`mono ${styles.fTag}`}>{halto.tagline}</span>
+                <span className={`ko ${styles.fKo}`}>{halto.taglineKo}</span>
               </span>
               <span className={styles.arrow} aria-hidden="true">
                 ↘

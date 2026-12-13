@@ -153,3 +153,9 @@
 @media (prefers-reduced-motion: reduce) {
   .segFill { transform: none; opacity: 1; }
 }
+
+.statementKo { grid-column: 4 / -1; margin-top: 14px; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; }
+.introKo { margin-top: 14px; font-size: 15px; line-height: 1.7; }
+.factKo { font-size: 13px; font-weight: 400; margin-top: 2px; }
+.skillsKo { font-size: clamp(16px, 1.4vw, 22px); font-weight: 500; letter-spacing: -0.01em; margin-top: 10px; }
+@media (max-width: 760px) { .statementKo { grid-column: 1 / -1; } }
