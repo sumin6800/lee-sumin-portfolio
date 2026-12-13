@@ -51,6 +51,8 @@ export const halto = {
   name: 'HALTO',
   tagline: 'Smart Luggage Locking Station',
   slogan: 'A Better Way to Pause.',
+  /** Full project on Behance */
+  behance: 'https://www.behance.net/gallery/259563559/HALTO-A-Better-Way-to-Pause',
   summary:
     'Short-term luggage storage infrastructure that lets travelers park and secure their carriers safely and easily for a short time — at transit hubs such as airports, railway stations and terminals.',
   meta: [

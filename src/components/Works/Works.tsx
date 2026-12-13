@@ -21,6 +21,9 @@ export function Works() {
           <Reveal className={styles.side}>
             <span className="mono">{halto.tagline}</span>
             <span className={styles.slogan}>{halto.slogan}</span>
+            <a href={halto.behance} target="_blank" rel="noopener noreferrer" className={`mono ${styles.behance}`}>
+              View on Behance <span aria-hidden="true">↗</span>
+            </a>
           </Reveal>
           <Reveal className={styles.summary} delay={100}>
             <p>{halto.summary}</p>

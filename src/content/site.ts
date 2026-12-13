@@ -40,7 +40,7 @@ export const contact = {
    */
   links: [
     { label: 'Instagram', url: '' },
-    { label: 'Behance', url: '' },
+    { label: 'Behance', url: 'https://www.behance.net/gallery/259563559/HALTO-A-Better-Way-to-Pause' },
     { label: 'LinkedIn', url: '' },
   ] as { label: string; url: string }[],
 }
