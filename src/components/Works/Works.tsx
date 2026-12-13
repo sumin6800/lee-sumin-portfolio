@@ -34,6 +34,41 @@ export function Works() {
             ))}
           </Reveal>
         </div>
+
+        <div className={styles.block}>
+          <Reveal className={styles.blockLabel}>
+            <span className="mono">(Problem)</span>
+          </Reveal>
+          <div className={styles.blockBody}>
+            <Reveal as="p" className={styles.problemText} delay={80}>
+              {halto.problem.text}
+            </Reveal>
+            <ul className={styles.points}>
+              {halto.problem.points.map((p, i) => (
+                <Reveal as="li" key={p.title} delay={140 + i * 80}>
+                  <span className="mono">Pain Point {String(i + 1).padStart(2, '0')}</span>
+                  <strong>{p.title}</strong>
+                  <p>{p.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className={styles.block}>
+          <Reveal className={styles.blockLabel}>
+            <span className="mono">(Key Features)</span>
+          </Reveal>
+          <ol className={styles.features}>
+            {halto.features.map((f, i) => (
+              <Reveal as="li" key={f.title} delay={80 + i * 80}>
+                <span className={`mono ${styles.featureNo}`}>{String(i + 1).padStart(2, '0')}</span>
+                <strong>{f.title}</strong>
+                <p>{f.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
 
       <HaltoSlider slides={halto.slides} />

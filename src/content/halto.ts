@@ -59,6 +59,21 @@ export const halto = {
     { label: 'Context', value: 'Airports, Railway Stations & Terminals' },
     { label: 'Field', value: 'Product Design' },
   ],
+  /** Background + pain points (from the Background / Pain Points boards). */
+  problem: {
+    text: 'More people travel alone, yet stepping away briefly — for the restroom or a quick purchase — still means dealing with luggage. Large suitcases don’t fit confined spaces, and leaving them unattended raises concerns about loss or theft.',
+    points: [
+      { title: 'Restricted Mobility', text: 'Large luggage makes it hard to move through narrow spaces.' },
+      { title: 'Security Anxiety', text: 'Leaving it even for a moment creates worries about theft or loss.' },
+    ],
+  },
+  /** Key features (from the Function, Clamp System and Usage Process boards). */
+  features: [
+    { title: 'Adjustable Clamp System', text: 'The clamp slides laterally along the rail to fit various carrier sizes and specifications — from 16" to 24".' },
+    { title: 'Handle Locking', text: 'The carrier is held by its handle in the side clamp, and a locking bar advances to lock it in place.' },
+    { title: 'NFC Authentication', text: 'Register instantly by scanning the NFC chip’s UID — no extra steps.' },
+    { title: 'LED Status', text: 'An LED shows the storage status at a glance.' },
+  ],
   /** Image used on the hero "featured project" link. */
   cover: { file: '07-final-rendering', alt: 'HALTO holding a carrier handle on the rail', ratio: '4 / 3' } as MediaRef,
 
