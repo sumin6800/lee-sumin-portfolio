@@ -19,9 +19,9 @@ export const profile = {
   philosophyAccent: 'inconveniences',
   philosophyKo: '일상 속 불편함을 발견하고 해결하는 디자인.',
   intro:
-    'I work in product design, grounded in Industrial Design at Dong-A University. I start from ordinary moments, look for the small inconveniences people have learned to live with, and turn them into products that simply work better.',
+    'I study product design, grounded in Industrial Design at Dong-A University. I start from ordinary moments and look for the small inconveniences people have learned to live with.',
   introKo:
-    '동아대학교 산업디자인을 바탕으로 제품 디자인을 하고 있습니다. 평범한 일상의 순간에서 출발해 사람들이 익숙해져 버린 작은 불편함을 찾고, 이를 더 잘 작동하는 제품으로 바꿉니다.',
+    '동아대학교 산업디자인을 바탕으로 제품디자인을 공부하고 있습니다. 평범한 일상의 순간에서 출발해 사람들이 익숙해져 버린 작은 불편함을 찾습니다.',
 }
 
 /**

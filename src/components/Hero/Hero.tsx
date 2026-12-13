@@ -44,9 +44,6 @@ export function Hero({ ready }: { ready: boolean }) {
             <Reveal active={ready} variant="mask" as="span" delay={520}>
               DESIGNER
             </Reveal>
-            <Reveal active={ready} variant="mask" as="span" delay={620} className={`ko ${styles.roleKo}`}>
-              {profile.roleKo}
-            </Reveal>
           </span>
 
           <span className={styles.rule} aria-hidden="true" />

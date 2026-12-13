@@ -82,13 +82,6 @@ export const halto = {
       { title: 'Security Anxiety', titleKo: '보안 불안', text: 'Leaving it even for a moment creates worries about theft or loss.', textKo: '잠시 자리를 비우는 동안에도 분실이나 도난에 대한 걱정이 생깁니다.', image: { file: '02-pain-2', alt: 'Travelers walking with their luggage in a station hall' } },
     ],
   },
-  /** Key features (from the Function, Clamp System and Usage Process boards). */
-  features: [
-    { title: 'Adjustable Clamp', titleKo: '가변형 클램프', textKo: '레일을 따라 클램프 위치를 좌우로 조절해 16"~24" 캐리어에 대응', text: 'Slides along the rail to fit carriers from 16\" to 24\".', image: { file: '05-function', alt: 'Clamps on a rail holding 16, 20 and 24 inch carriers' } },
-    { title: 'Handle Locking', titleKo: '후면 잠금', textKo: '후면 잠금 바가 전진해 손잡이 고정', text: 'A locking bar advances to lock the handle in place.', image: { file: '06-usage-3', alt: 'Locking bar securing the carrier handle' } },
-    { title: 'NFC Authentication', titleKo: 'NFC 인증', textKo: 'NFC 칩의 고유 식별 번호(UID)만 스캔해 추가 절차 없이 등록', text: 'Register instantly by scanning an NFC chip — no extra steps.', image: { file: '06-usage-2', alt: 'Tapping a card on the NFC reader' } },
-    { title: 'LED Status', titleKo: 'LED 상태 표시', textKo: 'LED로 상태를 직관적으로 확인', text: 'Storage status at a glance.', image: { file: '06-usage-4', alt: 'Green LED showing storage complete' } },
-  ],
   /** Image used on the hero "featured project" link. */
   cover: { file: '07-final-rendering', alt: 'HALTO holding a carrier handle on the rail', ratio: '4 / 3' } as MediaRef,
 

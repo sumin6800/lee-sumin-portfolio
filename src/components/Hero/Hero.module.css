@@ -189,4 +189,3 @@
 
 .philoKo { margin-top: 8px; font-size: 14px; line-height: 1.5; }
 .fKo { font-size: 12px; margin-top: 2px; }
-.roleKo { font-size: clamp(12px, 0.95vw, 15px); font-weight: 500; letter-spacing: 0.02em; margin-top: 6px; color: var(--muted); }

@@ -78,27 +78,6 @@ export function Works() {
           ))}
         </ul>
 
-        {/* ——— Key features ——— */}
-        <div className={styles.featHead}>
-          <span className="mono">(Key Features)</span>
-          <span className={`mono ${styles.featCount}`}>04</span>
-        </div>
-        <ol className={styles.features}>
-          {halto.features.map((f, i) => (
-            <Reveal as="li" key={f.title} delay={i * 90} className={styles.feature}>
-              <div className={styles.featImg}>
-                <img src={resolveMedia(f.image.file)} alt={f.image.alt} loading="lazy" />
-                <span className={`mono ${styles.featureNo}`}>{String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <strong>
-                {f.title}
-                <span className={`ko ${styles.subKo}`}>{f.titleKo}</span>
-              </strong>
-              <p>{f.text}</p>
-              <p className={`ko ${styles.textKo}`}>{f.textKo}</p>
-            </Reveal>
-          ))}
-        </ol>
       </div>
 
       <HaltoSlider slides={halto.slides} />
