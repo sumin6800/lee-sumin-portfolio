@@ -70,18 +70,6 @@ export const halto = {
     { label: 'Context', value: 'Airports, Railway Stations & Terminals', ko: '공항 · 철도역 · 터미널' },
     { label: 'Field', value: 'Product Design', ko: '제품 디자인' },
   ],
-  /** Background + pain points (from the Background / Pain Points boards). */
-  problem: {
-    title: 'Short-term luggage storage for travelers.',
-    titleKo: '여행객을 위한 초단기 수하물 보관',
-    textKo: '최근 1인 여행과 출장 등 혼자 이동하는 여행객이 증가하고 있지만, 화장실 이용이나 간단한 구매를 위해 잠시 자리를 비울 때 짐을 보관하는 문제는 여전히 불편함으로 남아 있습니다. 대형 캐리어를 함께 이동하기에는 공간이 협소하고, 자리에 두고 이동하기에는 분실이나 도난에 대한 걱정이 따릅니다.',
-    text: 'More people travel alone, yet stepping away briefly — for the restroom or a quick purchase — still means dealing with luggage. Large suitcases don’t fit confined spaces, and leaving them unattended raises concerns about loss or theft.',
-    image: { file: '01-background', alt: 'Suitcases piled on a baggage carousel in an empty terminal' },
-    points: [
-      { title: 'Restricted Mobility', titleKo: '이동의 제약', text: 'Large luggage makes it hard to move through narrow spaces.', textKo: '대형 캐리어는 좁은 공간에서의 이동을 어렵게 만듭니다.', image: { file: '02-pain-1', alt: 'A traveler pulling a suitcase through an airport terminal' } },
-      { title: 'Security Anxiety', titleKo: '보안 불안', text: 'Leaving it even for a moment creates worries about theft or loss.', textKo: '잠시 자리를 비우는 동안에도 분실이나 도난에 대한 걱정이 생깁니다.', image: { file: '02-pain-2', alt: 'Travelers walking with their luggage in a station hall' } },
-    ],
-  },
   /** Image used on the hero "featured project" link. */
   cover: { file: '07-final-rendering', alt: 'HALTO holding a carrier handle on the rail', ratio: '4 / 3' } as MediaRef,
 

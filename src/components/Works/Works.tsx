@@ -1,5 +1,4 @@
 import { halto } from '../../content/halto'
-import { resolveMedia } from '../../content/media'
 import { Reveal } from '../ui/Reveal'
 import { SectionHead } from '../ui/SectionHead'
 import { HaltoSlider } from './HaltoSlider'
@@ -46,37 +45,6 @@ export function Works() {
             ))}
           </Reveal>
         </div>
-
-        {/* ——— Problem ——— */}
-        <Reveal className={styles.problem}>
-          <img src={resolveMedia(halto.problem.image.file)} alt={halto.problem.image.alt} loading="lazy" className={styles.problemImg} />
-          <div className={styles.problemOverlay}>
-            <span className="mono">(Problem)</span>
-            <h3>
-              {halto.problem.title}
-              <span className={`ko ${styles.problemTitleKo}`}>{halto.problem.titleKo}</span>
-            </h3>
-            <p>{halto.problem.text}</p>
-            <p className={`ko ${styles.problemKo}`}>{halto.problem.textKo}</p>
-          </div>
-        </Reveal>
-
-        <ul className={styles.points}>
-          {halto.problem.points.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={i * 100} className={styles.point}>
-              <img src={resolveMedia(p.image.file)} alt={p.image.alt} loading="lazy" />
-              <div className={styles.pointBody}>
-                <span className="mono">Pain Point {String(i + 1).padStart(2, '0')}</span>
-                <strong>
-                  {p.title}
-                  <span className={`ko ${styles.subKo}`}>{p.titleKo}</span>
-                </strong>
-                <p>{p.text}</p>
-                <p className={`ko ${styles.textKo}`}>{p.textKo}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
 
       </div>
 
