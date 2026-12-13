@@ -24,6 +24,7 @@ export function HaltoSlider({ slides }: Props) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const step = useRef(0) // slide width + gap in px
+  const maxOffset = useRef(Infinity) // furthest the track may move left
   const indexRef = useRef(0)
   const drag = useRef({ id: -1, x: 0, y: 0, t: 0, dx: 0, axis: '' as '' | 'x' | 'y', moved: false })
   const wheelLock = useRef(0)
@@ -41,7 +42,9 @@ export function HaltoSlider({ slides }: Props) {
     const track = trackRef.current
     if (!track) return
     track.style.transition = animate ? '' : 'none'
-    track.style.transform = `translate3d(${-indexRef.current * step.current + extra}px,0,0)`
+    // Never scroll past the point where the last slide ends at the right content edge.
+    const base = Math.min(indexRef.current * step.current, maxOffset.current)
+    track.style.transform = `translate3d(${-base + extra}px,0,0)`
   }, [])
 
   // Measure slide step on resize.
@@ -53,6 +56,10 @@ export function HaltoSlider({ slides }: Props) {
       const second = track.children[1] as HTMLElement | undefined
       if (!first) return
       step.current = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth
+      const viewport = track.parentElement as HTMLElement
+      const padStart = parseFloat(getComputedStyle(viewport).paddingInlineStart) || 0
+      const visible = viewport.clientWidth - padStart * 2
+      maxOffset.current = Math.max(0, track.scrollWidth - visible)
       applyOffset(0, false)
     }
     measure()
