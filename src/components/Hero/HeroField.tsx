@@ -195,7 +195,7 @@ export function HeroField({ ready }: { ready: boolean }) {
             } else if (idx === 0) {
               const k = t / 2600
               target.x = w * (0.3 + 0.4 * k)
-              target.y = h * (0.32 + 0.06 * Math.sin(k * Math.PI))
+              target.y = h * (0.3 + 0.26 * Math.sin(k * Math.PI))
             } else {
               target.x = w * 0.62
               target.y = h * 0.36
@@ -214,8 +214,8 @@ export function HeroField({ ready }: { ready: boolean }) {
           target.x = r.x + r.w / 2
           target.y = r.y + r.h / 2
         } else {
-          target.x = w * (0.62 + 0.26 * Math.sin(t * 0.21))
-          target.y = h * (0.42 + 0.22 * Math.sin(t * 0.33 + 1.2))
+          target.x = w * (0.52 + 0.36 * Math.sin(t * 0.21))
+          target.y = h * (0.55 + 0.33 * Math.sin(t * 0.33 + 1.2))
         }
       }
       const ease = touring ? 0.045 : 0.06
