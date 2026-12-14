@@ -142,6 +142,31 @@ export const halto = {
       ],
     },
     {
+      id: 'in-use',
+      chapter: 'Usage Process',
+      part: 'In Use',
+      title: 'Dock, tap, and go.',
+      titleKo: 'HALTO 사용 장면',
+      text: 'Insert the handle and tap the card — the LED turns from red to green, and the carrier stays locked while you step away.',
+      textKo: '손잡이를 넣고 카드를 태그하면 LED가 빨간색에서 초록색으로 바뀌고, 캐리어가 고정된 채로 자리를 비울 수 있습니다.',
+      layout: 'wide',
+      images: [
+        {
+          file: '08-in-use',
+          alt: 'A traveler docks a carrier handle in HALTO, taps a card, and the LED turns green',
+          ratio: '16 / 9',
+          video: {
+            file: '08-in-use',
+            poster: '08-in-use',
+            alt: 'HALTO in use: inserting the handle, tapping a card, LED turning from red to green',
+            box: { left: '0%', top: '0%', width: '100%' },
+            ratio: '16 / 9',
+            blend: false,
+          },
+        },
+      ],
+    },
+    {
       id: 'clamp',
       chapter: 'Product Introduction',
       part: 'Adjustable Clamp System',
