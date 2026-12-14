@@ -114,7 +114,7 @@
   padding: 5px 9px 4px;
   background: var(--red);
   color: var(--fg);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -127,10 +127,10 @@
   bottom: calc(100% + 44px);
   display: grid;
   grid-template-columns: auto auto;
-  column-gap: 12px;
-  row-gap: 4px;
+  column-gap: 16px;
+  row-gap: 8px;
   align-items: baseline;
-  padding: 12px 16px 13px;
+  padding: 18px 24px 20px;
   background: var(--fg);
   color: var(--bg);
   white-space: nowrap;
@@ -155,9 +155,9 @@
   height: 36px;
   background: var(--fg);
 }
-.gIdx { font-family: var(--mono, monospace); font-size: 10px; color: var(--red); letter-spacing: 0.08em; }
-.gEn { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; text-transform: uppercase; }
-.gKo { grid-column: 1 / -1; font-family: var(--ko); font-size: 13px; font-weight: 500; }
+.gIdx { font-family: var(--mono, monospace); font-size: 14px; color: var(--red); letter-spacing: 0.08em; }
+.gEn { font-size: clamp(24px, 2vw, 32px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.gKo { grid-column: 1 / -1; font-family: var(--ko); font-size: clamp(17px, 1.35vw, 21px); font-weight: 600; letter-spacing: -0.01em; }
 
 @media (max-width: 760px) {
   .field { --grid: 22px; }
@@ -165,5 +165,7 @@
   .readout { display: none; }
   .over.locked .readout { display: block; }
   .guide { width: max-content; max-width: calc(100vw - 32px); }
-  .gKo { white-space: normal; }
+  .gKo { white-space: normal; font-size: 16px; }
+  .gEn { font-size: 22px; }
+  .guide { padding: 14px 18px 16px; }
 }
