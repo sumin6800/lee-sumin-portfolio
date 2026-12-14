@@ -54,14 +54,14 @@ export function Hero({ ready }: { ready: boolean }) {
             <span className={`mono ${styles.label}`}>Design Philosophy</span>
             <p>
               {before}
-              <em>{profile.philosophyAccent}</em>
+              <em data-observe="INCONVENIENCE">{profile.philosophyAccent}</em>
               {after}
             </p>
             <span className={`ko ${styles.philoKo}`}>{profile.philosophyKo}</span>
           </Reveal>
 
           <Reveal active={ready} delay={1240} className={styles.featuredWrap}>
-            <div className={styles.featured}>
+            <div className={styles.featured} data-observe="HALTO">
               <a href="#works" className={styles.fMain} aria-label={`View project: ${halto.name}, ${halto.tagline}`}>
                 <span className={styles.thumb}>
                   <MediaFrame media={halto.cover} fallback="06-final-rendering" priority />

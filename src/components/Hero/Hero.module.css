@@ -99,7 +99,15 @@
   font-weight: 500;
   letter-spacing: -0.015em;
 }
-.philo em { font-style: normal; color: var(--red); }
+.philo em {
+  font-style: normal;
+  color: var(--red);
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  background: linear-gradient(var(--red), var(--red)) no-repeat 0 100% / 0% 100%;
+  transition: background-size 0.8s var(--ease), color 0.5s var(--ease);
+}
+.philo em[data-found] { color: var(--fg); background-size: 100% 100%; }
 
 .featuredWrap { grid-column: 6 / span 6; }
 .featured {
@@ -131,7 +139,9 @@
   letter-spacing: -0.05em;
   transition: color 0.6s var(--ease);
 }
-.fMain:hover .fName { color: var(--red); }
+.fMain:hover .fName,
+.featured[data-found] .fName { color: var(--red); }
+.featured[data-found] .thumb img { transform: scale(1.05); }
 .fTag { margin-top: 12px; color: var(--muted); }
 
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
