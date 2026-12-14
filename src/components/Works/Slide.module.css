@@ -119,11 +119,69 @@ div.stat {
 .statLabel { text-align: center; color: var(--muted); max-width: 36ch; }
 .statLabel b { color: var(--fg); font-weight: 400; }
 
+/* ——— concept (project goal) ——— */
+.slide.concept { align-items: start; row-gap: clamp(28px, 3vw, 44px); }
+.slide.concept > .text { grid-column: 1 / span 6; grid-row: 1; }
+.slide.concept .title { font-size: clamp(32px, 3.4vw, 56px); }
+.values {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 0 0;
+  border-top: 2px solid var(--fg);
+}
+.value:first-child { border-top-color: var(--red); }
+.valueIdx { color: var(--red); font-size: 11px; letter-spacing: 0.08em; }
+.valueEn { font-size: clamp(18px, 1.6vw, 26px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+.valueKo { color: var(--muted); font-size: 13px; }
+.conceptBox {
+  grid-column: 1 / span 8;
+  grid-row: 2;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.conceptLabel { display: block; margin-bottom: 12px; color: var(--red); }
+.conceptHead {
+  margin: 0 0 14px;
+  font-size: clamp(20px, 1.8vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.conceptHeadKo { display: block; margin-top: 6px; font-size: 0.62em; font-weight: 500; letter-spacing: -0.01em; }
+.conceptText { max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.keywords {
+  grid-column: 9 / -1;
+  grid-row: 2;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.keywords ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.keywords li {
+  padding: 9px 14px 8px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 /* ——— Tablet ——— */
 @media (max-width: 1100px) {
   .wide .text { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
   .wide .main { grid-column: 1 / -1; grid-row: 1; }
   .stepGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .slide.concept > .text { grid-column: 1 / -1; }
+  .values { grid-column: 1 / -1; grid-row: 2; }
+  .conceptBox { grid-column: 1 / -1; grid-row: 3; }
+  .keywords { grid-column: 1 / -1; grid-row: 4; }
 }
 
 /* ——— Mobile: single column ——— */
@@ -131,7 +189,8 @@ div.stat {
   .slide { grid-template-columns: 1fr; row-gap: 22px; }
   .slide > *,
   .wide .main, .wide .text, .full .main, .full .text,
-  .split .main, .split .text, .steps > .text, .slide.stat > .text, div.stat {
+  .split .main, .split .text, .steps > .text, .slide.stat > .text, div.stat,
+  .slide.concept > .text, .values, .conceptBox, .keywords {
     grid-column: 1; grid-row: auto; margin-top: 0; padding-left: 0;
   }
   .full .text { display: flex; }
@@ -142,6 +201,8 @@ div.stat {
   .stepText p { font-size: 13px; }
   .slide.stat { min-height: 0; }
   .donutWrap { width: min(72%, 260px); }
+  .values { grid-template-columns: 1fr; gap: 0; }
+  .value { flex-direction: row; align-items: baseline; gap: 12px; padding: 12px 0; border-top-width: 1px; }
 }
 
 .titleKo { font-size: 0.5em; font-weight: 500; letter-spacing: -0.01em; margin-top: 10px; line-height: 1.3; }

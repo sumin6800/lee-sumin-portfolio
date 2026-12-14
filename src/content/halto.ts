@@ -46,10 +46,19 @@ export type HaltoSlide = {
   text: string
   titleKo?: string
   textKo?: string
-  layout: 'wide' | 'full' | 'split' | 'steps' | 'stat'
+  layout: 'wide' | 'full' | 'split' | 'steps' | 'stat' | 'concept'
   images: MediaRef[]
   /** For the "stat" layout */
   stat?: { value: number; label: string; labelKo?: string }
+  /** For the "concept" layout (project goal + concept, from the final report) */
+  concept?: {
+    values: { en: string; ko: string }[]
+    heading: string
+    headingKo: string
+    text: string
+    textKo: string
+    keywords: string[]
+  }
 }
 
 export const halto = {
@@ -93,6 +102,29 @@ export const halto = {
       layout: 'stat',
       images: [],
       stat: { value: 72.4, label: 'solo travelers', labelKo: '나홀로 여행객' },
+    },
+    {
+      id: 'goal',
+      chapter: 'Project Goal',
+      part: 'Concept',
+      title: 'A pause that keeps the journey flowing.',
+      titleKo: '여행의 흐름을 끊지 않는 잠깐의 멈춤',
+      text: 'Minimizing the unnecessary movement and procedures of short-term luggage storage at airports and railway stations — a public luggage docking system anyone can use with peace of mind.',
+      textKo: '공항과 철도역에서 짧은 수하물 보관을 위해 발생하는 불필요한 이동과 절차를 최소화하고, 누구나 안심하고 이동할 수 있는 공공 수하물 거치 시스템을 제안했습니다.',
+      layout: 'concept',
+      images: [],
+      concept: {
+        values: [
+          { en: 'Instant Access', ko: '간편한 이용' },
+          { en: 'Flexible Docking', ko: '유연한 거치' },
+          { en: 'Secure Pause', ko: '안전한 고정' },
+        ],
+        heading: 'A natural pause within the flow of movement.',
+        headingKo: '이동의 흐름 속, 자연스러운 멈춤',
+        text: 'Inspired by the modern architecture of airports and railway stations: a minimal form with a horizontal rail and a clean silhouette that blends into the space, and precise clamp details that convey functional reliability.',
+        textKo: '공항과 철도역의 현대적인 건축 환경에서 영감을 받아, 수평적인 레일 구조와 간결한 실루엣으로 공간과의 일체감을 형성하고, 정밀한 클램프 디테일로 기능적 신뢰성을 전달합니다.',
+        keywords: ['Minimalism', 'Precision', 'Seamless', 'Trust'],
+      },
     },
     {
       id: 'usage',

@@ -68,6 +68,41 @@ export function Slide({ slide, position, total, active, onSelect }: Props) {
         </div>
       </>
     )
+  } else if (layout === 'concept' && slide.concept) {
+    const c = slide.concept
+    content = (
+      <>
+        {text}
+        <ol className={styles.values}>
+          {c.values.map((v, i) => (
+            <li key={v.en} className={`${styles.value} ${styles.item}`} style={n(i + 3)}>
+              <span className={`mono ${styles.valueIdx}`}>{pad(i + 1)}</span>
+              <span className={styles.valueEn}>{v.en}</span>
+              <span className={`ko ${styles.valueKo}`}>{v.ko}</span>
+            </li>
+          ))}
+        </ol>
+        <div className={`${styles.conceptBox} ${styles.item}`} style={n(6)}>
+          <span className={`mono ${styles.conceptLabel}`}>Concept</span>
+          <h4 className={styles.conceptHead}>
+            {c.heading}
+            <span className={`ko ${styles.conceptHeadKo}`}>{c.headingKo}</span>
+          </h4>
+          <p className={styles.conceptText}>
+            {c.text}
+            <span className={`ko ${styles.bodyKo}`}>{c.textKo}</span>
+          </p>
+        </div>
+        <div className={`${styles.keywords} ${styles.item}`} style={n(7)}>
+          <span className={`mono ${styles.conceptLabel}`}>Design Keywords</span>
+          <ul>
+            {c.keywords.map((k) => (
+              <li key={k}>{k}</li>
+            ))}
+          </ul>
+        </div>
+      </>
+    )
   } else if (layout === 'steps') {
     content = (
       <>
