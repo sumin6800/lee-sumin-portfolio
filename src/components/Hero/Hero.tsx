@@ -61,20 +61,29 @@ export function Hero({ ready }: { ready: boolean }) {
           </Reveal>
 
           <Reveal active={ready} delay={1240} className={styles.featuredWrap}>
-            <a href="#works" className={styles.featured} aria-label={`Featured project: ${halto.name}, ${halto.tagline}`}>
-              <span className={styles.thumb}>
-                <MediaFrame media={halto.cover} fallback="06-final-rendering" priority />
+            <div className={styles.featured}>
+              <a href="#works" className={styles.fMain} aria-label={`View project: ${halto.name}, ${halto.tagline}`}>
+                <span className={styles.thumb}>
+                  <MediaFrame media={halto.cover} fallback="06-final-rendering" priority />
+                </span>
+                <span className={styles.fText}>
+                  <span className={`mono ${styles.label}`}>Featured Project — 01</span>
+                  <span className={styles.fName}>{halto.name}</span>
+                  <span className={`mono ${styles.fTag}`}>{halto.tagline}</span>
+                  <span className={`ko ${styles.fKo}`}>{halto.taglineKo}</span>
+                </span>
+              </a>
+              <span className={styles.ctas}>
+                <a href="#works" className={`mono ${styles.cta} ${styles.ctaPrimary}`}>
+                  View Project <span className="ko">프로젝트 보기</span>
+                  <span className={styles.ctaArrow} aria-hidden="true">↓</span>
+                </a>
+                <a href={halto.behance} target="_blank" rel="noopener noreferrer" className={`mono ${styles.cta}`}>
+                  Behance
+                  <span className={styles.ctaArrow} aria-hidden="true">↗</span>
+                </a>
               </span>
-              <span className={styles.fText}>
-                <span className={`mono ${styles.label}`}>Featured Project — 01</span>
-                <span className={styles.fName}>{halto.name}</span>
-                <span className={`mono ${styles.fTag}`}>{halto.tagline}</span>
-                <span className={`ko ${styles.fKo}`}>{halto.taglineKo}</span>
-              </span>
-              <span className={styles.arrow} aria-hidden="true">
-                ↘
-              </span>
-            </a>
+            </div>
           </Reveal>
 
           <Reveal active={ready} delay={1300} className={styles.scroll}>
