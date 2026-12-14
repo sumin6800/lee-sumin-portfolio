@@ -1,4 +1,4 @@
-# LEE SUMIN — Personal Portfolio
+# SUMIN LEE — Personal Portfolio
 
 React + TypeScript + Vite. No UI/animation libraries — motion is CSS + IntersectionObserver, the HALTO slider is custom.
 

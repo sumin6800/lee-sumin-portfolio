@@ -4,9 +4,9 @@
  */
 
 export const profile = {
-  name: 'LEE SUMIN',
-  firstLine: 'LEE',
-  secondLine: 'SUMIN',
+  name: 'SUMIN LEE',
+  firstLine: 'SUMIN',
+  secondLine: 'LEE',
   role: 'Product Designer',
   roleKo: '제품 디자이너',
   major: 'Industrial Design',
@@ -38,7 +38,7 @@ export const skills = [
 export const contact = {
   // ⚠ Copied exactly from the brief. Double-check the spelling ("sumim" vs "sumin").
   email: 'sumim68006800@gmail.com',
-  mailSubject: 'Hello LEE SUMIN',
+  mailSubject: 'Hello SUMIN LEE',
   message: 'Open to conversations about product design, collaborations and new opportunities.',
   messageKo: '제품 디자인, 협업, 새로운 기회에 대한 이야기라면 언제든 연락 주세요.',
   /**
